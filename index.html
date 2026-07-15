@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crown Beauty — Estilismo &amp; Trenzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#121110;
+    --white:#FAF8F5;
+    --gold:#C6A15B;
+    --gold-soft:#E4D2A8;
+    --grey:#8f887e;
+    --line:rgba(198,161,91,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--black);
+    font-family:'Montserrat',sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--gold);
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+    display:block;
+  }
+
+  /* --- braid divider: a signature woven line, since trenzas is the craft --- */
+  .braid{
+    width:100%;
+    height:26px;
+    margin:0 auto;
+  }
+  .braid svg{width:100%;height:100%;display:block;}
+
+  /* --- nav --- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 5%;
+    background:rgba(250,248,245,0.0);
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(250,248,245,0.94);
+    padding:14px 5%;
+    box-shadow:0 1px 0 var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;
+    letter-spacing:0.04em;
+    color:var(--black);
+  }
+  .logo span{color:var(--gold);}
+  nav ul{list-style:none;display:flex;gap:38px;}
+  nav a{
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--black);
+    padding:10px 22px;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    transition:background .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .nav-cta:hover{background:var(--black);color:var(--white);}
+  .menu-toggle{display:none;font-size:1.4rem;cursor:pointer;}
+
+  /* --- hero --- */
+  .hero{
+    position:relative;
+    height:100vh;min-height:640px;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url(hero.jpg) center/cover no-repeat;
+    filter:grayscale(100%) contrast(1.05);
+  }
+  .hero-veil{
+    position:absolute;inset:0;
+    background:linear-gradient(100deg, rgba(18,17,16,0.86) 0%, rgba(18,17,16,0.55) 42%, rgba(18,17,16,0.15) 75%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:640px;
+    padding:0 8%;
+    color:var(--white);
+  }
+  .hero-content .eyebrow{color:var(--gold-soft);}
+  .hero-content h1{
+    font-size:clamp(2.6rem,5.5vw,4.4rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero-content h1 em{
+    font-style:italic;color:var(--gold-soft);
+  }
+  .hero-content p{
+    font-size:1rem;
+    color:#E4E0D8;
+    max-width:440px;
+    line-height:1.7;
+    margin-bottom:36px;
+  }
+  .cta-row{display:flex;gap:18px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold);
+    color:var(--black);
+    padding:16px 34px;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:500;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(198,161,91,0.35);}
+  .btn-ghost{
+    border:1px solid rgba(250,248,245,0.6);
+    color:var(--white);
+    padding:16px 34px;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    transition:background .3s ease,border-color .3s ease;
+  }
+  .btn-ghost:hover{background:rgba(250,248,245,0.12);border-color:var(--white);}
+
+  .scroll-hint{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    z-index:2;color:var(--gold-soft);font-size:0.68rem;letter-spacing:0.2em;
+    text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint .stem{width:1px;height:34px;background:linear-gradient(var(--gold-soft),transparent);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  section{padding:110px 5%;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:18px;}
+  .section-head p{color:var(--grey);font-size:0.95rem;line-height:1.7;}
+  .section-head .braid{max-width:120px;margin-top:22px;}
+
+  /* --- servicios --- */
+  .services{background:var(--white);}
+  .service-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    max-width:1180px;margin:0 auto;
+    background:var(--line);
+  }
+  .service-card{
+    background:var(--white);
+    padding:52px 38px;
+    transition:background .35s ease;
+  }
+  .service-card:hover{background:#F3EEE4;}
+  .service-num{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--gold);font-size:0.95rem;margin-bottom:20px;display:block;
+  }
+  .service-card h3{font-size:1.35rem;margin-bottom:14px;}
+  .service-card p{color:var(--grey);font-size:0.9rem;line-height:1.7;margin-bottom:22px;}
+  .service-link{
+    font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--black);border-bottom:1px solid var(--gold);padding-bottom:3px;
+  }
+
+  /* --- portafolio --- */
+  .portfolio{background:var(--black);color:var(--white);}
+  .portfolio .section-head p{color:#B8B2A6;}
+  .portfolio .section-head h2{color:var(--white);}
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:220px;
+    gap:6px;
+    max-width:1200px;margin:0 auto 50px;
+  }
+  .portfolio-grid figure{position:relative;overflow:hidden;cursor:pointer;}
+  .portfolio-grid figure:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .portfolio-grid figure:nth-child(4){grid-column:span 2;}
+  .portfolio-grid img{transition:transform .6s ease, filter .5s ease;filter:grayscale(60%);}
+  .portfolio-grid figure:hover img{transform:scale(1.06);filter:grayscale(0%);}
+  .portfolio-grid figcaption{
+    position:absolute;inset:auto 0 0 0;
+    padding:16px 18px;
+    background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-soft);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .portfolio-grid figure:hover figcaption{opacity:1;transform:translateY(0);}
+  .center-btn{text-align:center;}
+
+  /* --- tienda --- */
+  .shop{background:#F3EEE4;}
+  .shop-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:30px;
+    max-width:1180px;margin:0 auto;
+  }
+  .product{background:var(--white);}
+  .product-img{aspect-ratio:3/4;overflow:hidden;}
+  .product-img img{filter:grayscale(30%);transition:transform .5s ease;}
+  .product:hover .product-img img{transform:scale(1.04);}
+  .product-info{padding:20px 18px 26px;}
+  .product-info h4{font-family:'Playfair Display',serif;font-weight:500;font-size:1rem;margin-bottom:6px;}
+  .product-info .price{color:var(--gold);font-size:0.85rem;margin-bottom:14px;display:block;}
+  .add-btn{
+    width:100%;border:1px solid var(--black);
+    padding:11px;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+    transition:background .3s ease,color .3s ease;
+  }
+  .add-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black);}
+
+  /* --- sobre nosotros --- */
+  .about{background:var(--white);}
+  .about-wrap{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;
+    max-width:1180px;margin:0 auto;align-items:center;
+  }
+  .about-img{aspect-ratio:4/5;overflow:hidden;position:relative;}
+  .about-img img{filter:grayscale(100%);}
+  .about-img::after{
+    content:'';position:absolute;inset:16px;border:1px solid var(--gold);pointer-events:none;
+  }
+  .about-text .eyebrow{display:block;}
+  .about-text h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:24px;line-height:1.2;}
+  .about-text p{color:var(--grey);line-height:1.85;margin-bottom:18px;font-size:0.95rem;}
+  .about-text .braid{width:110px;margin:26px 0;}
+
+  /* --- testimonios --- */
+  .testimonials{background:var(--black);color:var(--white);}
+  .t-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:44px;
+    max-width:1100px;margin:0 auto;
+  }
+  .t-card{text-align:center;padding:0 14px;}
+  .t-quote{
+    font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);
+    font-size:2.6rem;line-height:1;margin-bottom:14px;
+  }
+  .t-card p{color:#D8D3C8;font-size:0.92rem;line-height:1.8;margin-bottom:24px;}
+  .t-person{display:flex;align-items:center;justify-content:center;gap:12px;}
+  .t-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid var(--gold);}
+  .t-name{font-size:0.8rem;letter-spacing:0.06em;text-align:left;}
+  .t-name span{display:block;color:var(--grey);font-size:0.72rem;margin-top:2px;}
+
+  /* --- contacto --- */
+  .contact{background:var(--white);}
+  .contact-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    max-width:1180px;margin:0 auto;
+    border:1px solid var(--line);
+  }
+  .map-side{background:#e9e4d8;min-height:460px;position:relative;}
+  .map-side iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(60%) contrast(1.05);}
+  .form-side{padding:60px 56px;}
+  .form-side h3{font-size:1.6rem;margin-bottom:10px;}
+  .form-side>p{color:var(--grey);font-size:0.9rem;margin-bottom:32px;}
+  .field{margin-bottom:22px;}
+  .field label{display:block;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);margin-bottom:8px;}
+  .field input,.field textarea{
+    width:100%;border:none;border-bottom:1px solid var(--line);
+    padding:10px 2px;background:transparent;font-family:'Montserrat',sans-serif;font-size:0.95rem;
+    color:var(--black);
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold);}
+  .submit-btn{
+    background:var(--black);color:var(--white);
+    padding:16px 36px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+    margin-top:6px;transition:background .3s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .submit-btn:hover{background:var(--gold);color:var(--black);}
+  .contact-meta{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap;}
+  .contact-meta div{font-size:0.8rem;color:var(--grey);}
+  .contact-meta strong{display:block;color:var(--black);font-family:'Playfair Display',serif;font-weight:500;margin-bottom:4px;}
+
+  /* --- footer --- */
+  footer{background:var(--black);color:#B8B2A6;padding:60px 5% 30px;}
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    max-width:1180px;margin:0 auto 40px;flex-wrap:wrap;gap:30px;
+  }
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);}
+  .footer-logo span{color:var(--gold);}
+  .footer-links{display:flex;gap:50px;flex-wrap:wrap;}
+  .footer-col h5{color:var(--white);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;}
+  .footer-col a{display:block;font-size:0.85rem;margin-bottom:9px;color:#B8B2A6;transition:color .25s ease;}
+  .footer-col a:hover{color:var(--gold);}
+  .social-row{display:flex;gap:16px;}
+  .social-row a{
+    width:36px;height:36px;border:1px solid rgba(198,161,91,0.4);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:0.85rem;
+  }
+  .social-row a:hover{border-color:var(--gold);color:var(--gold);}
+  .footer-bottom{
+    max-width:1180px;margin:0 auto;padding-top:26px;border-top:1px solid rgba(198,161,91,0.15);
+    display:flex;justify-content:space-between;font-size:0.72rem;color:#736E63;flex-wrap:wrap;gap:10px;
+  }
+
+  /* --- responsive --- */
+  @media(max-width:980px){
+    nav ul, .nav-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+      user-select: none;
+    }
+    header.mobile-open {
+      flex-wrap: wrap;
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      padding-bottom: 10px;
+    }
+    header.mobile-open .logo {
+      flex: 1;
+    }
+    header.mobile-open nav {
+      flex-basis: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 16px;
+    }
+    header.mobile-open nav ul {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 10px 0 20px 0;
+      width: 100%;
+    }
+    header.mobile-open .nav-cta {
+      display: block;
+      margin-bottom: 10px;
+      border-color: var(--black);
+    }
+    .service-grid, .portfolio-grid, .shop-grid, .t-grid {
+      grid-template-columns: repeat(2,1fr) !important;
+    }
+    .about-wrap, .contact-wrap {
+      grid-template-columns: 1fr !important;
+    }
+    .form-side {
+      padding: 44px 30px;
+    }
+  }
+
+  @media(max-width:560px){
+    .service-grid, .shop-grid, .t-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .portfolio-grid {
+      grid-template-columns: repeat(2,1fr) !important;
+    }
+    .portfolio-grid figure:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    section {
+      padding: 80px 6%;
+    }
+    .hero-content {
+      padding: 0 5%;
+    }
+    .form-side {
+      padding: 30px 20px;
+    }
+    .contact-meta {
+      gap: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">Crown <span>Beauty</span></div>
+  <nav>
+    <ul>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="#nosotros">Sobre Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <a href="https://wa.me/5358644636?text=Hola%2C%20quisiera%20reservar%20una%20cita%20en%20Crown%20Beauty." class="nav-cta">Reserva tu cita</a>
+  <div class="menu-toggle">☰</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Estilismo · Trenzas · Peinados</span>
+    <h1>El arte de<br><em>realzar</em> tu corona</h1>
+    <p>En Crown Beauty transformamos cada cabello en una obra de arte, con pasión y técnica en cada trenza y peinado.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/5358644636?text=Hola%2C%20quisiera%20reservar%20una%20cita%20en%20Crown%20Beauty." class="btn-primary">Reserva tu cita</a>
+      <a href="#portafolio" class="btn-ghost">Ver Portafolio</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Descubre</span><div class="stem"></div></div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="services">
+  <div class="section-head">
+    <span class="eyebrow">Lo que hacemos</span>
+    <h2>Nuestros Servicios</h2>
+    <p>Cada servicio está pensado para realzar tu belleza natural con técnica, arte y dedicación.</p>
+    <div class="braid">
+      <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 Q15 2 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4"/><path d="M0 12 Q15 22 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4" opacity="0.5"/></svg>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <h3>Trenzas Artísticas</h3>
+      <p>Box braids, cornrows y diseños personalizados con acabados impecables y de larga duración.</p>
+      <a href="#" class="service-link">Ver más</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3>Peinados de Evento</h3>
+      <p>Recogidos, ondas y estilos para bodas, sesiones fotográficas y ocasiones especiales.</p>
+      <a href="#" class="service-link">Ver más</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3>Tratamientos Capilares</h3>
+      <p>Hidratación profunda y cuidado especializado para mantener tu cabello sano y radiante.</p>
+      <a href="#" class="service-link">Ver más</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio" class="portfolio">
+  <div class="section-head">
+    <span class="eyebrow">Nuestro trabajo</span>
+    <h2>Portafolio</h2>
+    <p>Una selección de trenzas y peinados creados con pasión, técnica y mucho detalle.</p>
+    <div class="braid">
+      <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 Q15 2 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#E4D2A8" stroke-width="1.4"/><path d="M0 12 Q15 22 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#E4D2A8" stroke-width="1.4" opacity="0.5"/></svg>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <figure><img src="https://images.unsplash.com/photo-1522336284037-91f7da073525?q=80&w=900&auto=format&fit=crop" alt="Box braids"><figcaption>Box braids</figcaption></figure>
+    <figure><img src="recogido.jpg" alt="Recogido evento"><figcaption>Recogido evento</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1523264653568-b8a3fa64e5f5?q=80&w=700&auto=format&fit=crop" alt="Cornrows"><figcaption>Cornrows</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?q=80&w=900&auto=format&fit=crop" alt="Estilo clásico"><figcaption>Estilo clásico</figcaption></figure>
+    <figure><img src="africanas.jpg" alt="Trenza africana"><figcaption>Trenza africana</figcaption></figure>
+    <figure><img src="ondas.jpg" alt="Ondas suaves"><figcaption>Ondas suaves</figcaption></figure>
+  </div>
+  <div class="center-btn"><a href="#" class="btn-ghost">Ver Portafolio Completo</a></div>
+</section>
+
+<!-- TIENDA -->
+<section id="tienda" class="shop">
+  <div class="section-head">
+    <span class="eyebrow">Cuídate en casa</span>
+    <h2>Tienda de Productos</h2>
+    <p>Productos seleccionados para prolongar el cuidado y la belleza de tu cabello.</p>
+    <div class="braid">
+      <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 Q15 2 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4"/><path d="M0 12 Q15 22 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4" opacity="0.5"/></svg>
+    </div>
+  </div>
+  <div class="shop-grid">
+    <div class="product">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop" alt="Aceite Nutritivo"></div>
+      <div class="product-info"><h4>Aceite Nutritivo</h4><span class="price">$18.00</span><button class="add-btn" onclick="window.open('https://wa.me/5358644636?text=Hola%2C%20me%20interesa%20el%20producto%20Aceite%20Nutritivo%20de%20Crown%20Beauty.', '_blank')">Hacer pedido</button></div>
+    </div>
+    <div class="product">
+      <div class="product-img"><img src="shampoo.jpg" alt="Shampoo Hidratante"></div>
+      <div class="product-info"><h4>Shampoo Hidratante</h4><span class="price">$22.00</span><button class="add-btn" onclick="window.open('https://wa.me/5358644636?text=Hola%2C%20me%20interesa%20el%20producto%20Shampoo%20Hidratante%20de%20Crown%20Beauty.', '_blank')">Hacer pedido</button></div>
+    </div>
+    <div class="product">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop" alt="Crema Definidora"></div>
+      <div class="product-info"><h4>Crema Definidora</h4><span class="price">$16.00</span><button class="add-btn" onclick="window.open('https://wa.me/5358644636?text=Hola%2C%20me%20interesa%20el%20producto%20Crema%20Definidora%20de%20Crown%20Beauty.', '_blank')">Hacer pedido</button></div>
+    </div>
+    <div class="product">
+      <div class="product-img"><img src="kittrenza.jpg" alt="Kit Cuidado Trenzas"></div>
+      <div class="product-info"><h4>Kit Cuidado Trenzas</h4><span class="price">$35.00</span><button class="add-btn" onclick="window.open('https://wa.me/5358644636?text=Hola%2C%20me%20interesa%20el%20producto%20Kit%20Cuidado%20Trenzas%20de%20Crown%20Beauty.', '_blank')">Hacer pedido</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section id="nosotros" class="about">
+  <div class="about-wrap">
+    <div class="about-img"><img src="elena.jpg" alt="Equipo Crown Beauty"></div>
+    <div class="about-text">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2>Pasión, arte y belleza en cada trenza</h2>
+      <p>Crown Beauty nació de una pasión genuina por el arte de peinar y trenzar. Cada cliente que se sienta en nuestra silla lleva consigo una corona que merece ser realzada con dedicación y técnica.</p>
+      <p>Creemos que la belleza clásica nunca pasa de moda: por eso combinamos tradición, precisión y una atención personalizada en cada servicio.</p>
+      <div class="braid">
+        <svg viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M0 12 Q15 2 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4"/><path d="M0 12 Q15 22 30 12 T60 12 T90 12 T120 12" fill="none" stroke="#C6A15B" stroke-width="1.4" opacity="0.5"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials">
+  <div class="section-head">
+    <span class="eyebrow">Lo que dicen</span>
+    <h2>Testimonios</h2>
+  </div>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="t-quote">"</div>
+      <p>Cada visita a Crown Beauty se siente como una experiencia de lujo. Mis trenzas nunca lucieron tan bien.</p>
+      <div class="t-person">
+        <div class="t-avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="Valentina"></div>
+        <div class="t-name">Valentina R.<span>Cliente frecuente</span></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-quote">"</div>
+      <p>El detalle y la paciencia con la que trabajan es increíble. Se nota el amor por lo que hacen.</p>
+      <div class="t-person">
+        <div class="t-avatar"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop" alt="Camila"></div>
+        <div class="t-name">Camila G.<span>Evento especial</span></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-quote">"</div>
+      <p>Un ambiente elegante y profesional. Mi peinado de novia quedó exactamente como lo imaginé.</p>
+      <div class="t-person">
+        <div class="t-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Sofía"></div>
+        <div class="t-name">Sofía M.<span>Novia 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="section-head">
+    <span class="eyebrow">Hablemos</span>
+    <h2>Reserva o Contáctanos</h2>
+    <p>Escríbenos y agenda tu próxima cita, o visítanos en nuestro salón.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="map-side">
+      <iframe src="https://www.google.com/maps?q=beauty%20salon&output=embed" loading="lazy" title="Ubicación del salón"></iframe>
+    </div>
+    <div class="form-side">
+      <h3>Envíanos un mensaje</h3>
+      <p>Te responderemos en menos de 24 horas.</p>
+      <form id="contactForm" onsubmit="return false;">
+        <div class="field"><label for="formName">Nombre</label><input type="text" id="formName" placeholder="Tu nombre" required></div>
+        <div class="field"><label for="formPhone">Teléfono</label><input type="tel" id="formPhone" placeholder="Tu número" required></div>
+        <div class="field"><label for="formMsg">Mensaje</label><textarea id="formMsg" rows="3" placeholder="Cuéntanos qué necesitas" required></textarea></div>
+        <button type="submit" class="submit-btn">Enviar mensaje</button>
+      </form>
+      <div class="contact-meta">
+        <div><strong>Dirección</strong>Camagüey, República (temporal)</div>
+        <div><strong>Horario</strong>Mar–Sáb · 9am–7pm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Crown <span>Beauty</span></div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Explora</h5>
+        <a href="#servicios">Servicios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#tienda">Tienda</a>
+      </div>
+      <div class="footer-col">
+        <h5>Salón</h5>
+        <a href="#nosotros">Sobre Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h5>Síguenos</h5>
+        <div class="social-row">
+          <a href="#">IG</a><a href="#">FB</a><a href="#">TT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Crown Beauty. Todos los derechos reservados.</span>
+    <span>Diseño y arte en cada trenza.</span>
+  </div>
+</footer>
+
+<script>
+  // --- Menú móvil ---
+  const toggle = document.querySelector('.menu-toggle');
+  const header = document.getElementById('siteHeader');
+  toggle.addEventListener('click', () => {
+    header.classList.toggle('mobile-open');
+    toggle.textContent = header.classList.contains('mobile-open') ? '✕' : '☰';
+  });
+
+  // --- Scroll para el header ---
+  window.addEventListener('scroll', () => {
+    document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // --- Formulario de contacto a WhatsApp con validación ---
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('formName').value.trim();
+    const phone = document.getElementById('formPhone').value.trim();
+    const message = document.getElementById('formMsg').value.trim();
+
+    if (!name || !phone || !message) {
+      alert('Por favor, completa todos los campos (Nombre, Teléfono y Mensaje).');
+      return;
+    }
+
+    const text = `Hola Crown Beauty!%0A%0ANombre: ${encodeURIComponent(name)}%0ATeléfono: ${encodeURIComponent(phone)}%0AMensaje: ${encodeURIComponent(message)}`;
+    window.open(`https://wa.me/5358644636?text=${text}`, '_blank');
+  });
+</script>
+</body>
+</html>
